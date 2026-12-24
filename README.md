@@ -1,3 +1,4 @@
+[![Playwright E2E Tests](https://github.com/thuyphancode/saucedemo-playwright-ts/actions/workflows/playwright.yml/badge.svg)](https://github.com/thuyphancode/saucedemo-playwright-ts/actions/workflows/playwright.yml)
 # SauceDemo Playwright TypeScript Automation Framework
 
 An end-to-end (E2E) test automation framework built with **Playwright** and **TypeScript** for [SauceDemo](https://www.saucedemo.com/), following **Page Object Model (POM)** architecture, custom fixtures, and JSON data-driven testing.
