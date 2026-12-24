@@ -1,0 +1,20 @@
+[
+  {
+    "caseName": "empty username",
+    "username": "",
+    "password": "secret_sauce",
+    "expectedError": "Epic sadface: Username is required"
+  },
+  {
+    "caseName": "empty password",
+    "username": "standard_user",
+    "password": "",
+    "expectedError": "Epic sadface: Password is required"
+  },
+  {
+    "caseName": "wrong credentials",
+    "username": "invalid_user",
+    "password": "wrong_password",
+    "expectedError": "Epic sadface: Username and password do not match any user in this service"
+  }
+]
