@@ -88,7 +88,8 @@ export class CheckoutPage {
   }
 
   private parseCurrency(text: string): number {
-    const match = text.match(/[\d.]+/);
+    const cleaned = text.replace(/,/g, '');
+    const match = cleaned.match(/[\d.]+/);
     return match ? parseFloat(match[0]) : 0;
   }
 }

@@ -1,3 +1,4 @@
+import { envConfig } from '../config/env.config.js';
 import { test, expect } from '../src/fixtures/base.fixture.js';
 
 test.describe('Session & Route Protection', () => {
@@ -7,7 +8,7 @@ test.describe('Session & Route Protection', () => {
     inventoryPage,
   }) => {
     await loginPage.goto();
-    await loginPage.login('standard_user', 'secret_sauce');
+    await loginPage.login(envConfig.standardUser, envConfig.password);
     await inventoryPage.expectLoaded();
 
     await inventoryPage.logout();
