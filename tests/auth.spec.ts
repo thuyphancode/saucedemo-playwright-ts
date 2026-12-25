@@ -1,3 +1,4 @@
+import { envConfig } from '../config/env.config.js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from '../src/fixtures/base.fixture.js';
@@ -16,12 +17,12 @@ test.describe('Authentication', () => {
     loginPage,
     inventoryPage,
   }) => {
-    await loginPage.login('standard_user', 'secret_sauce');
+    await loginPage.login(envConfig.standardUser, envConfig.password);
     await inventoryPage.expectLoaded();
   });
 
   test('TC02 - Failed login with locked-out account @regression', async ({ loginPage }) => {
-    await loginPage.login('locked_out_user', 'secret_sauce');
+    await loginPage.login(envConfig.lockedUser, envConfig.password);
     await loginPage.expectErrorMessage('Epic sadface: Sorry, this user has been locked out.');
   });
 

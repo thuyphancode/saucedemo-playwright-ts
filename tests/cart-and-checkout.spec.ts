@@ -1,3 +1,4 @@
+import { envConfig } from '../config/env.config.js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from '../src/fixtures/base.fixture.js';
@@ -10,7 +11,7 @@ const checkoutValidationData = JSON.parse(
 test.describe('Cart & Checkout', () => {
   test.beforeEach(async ({ loginPage, inventoryPage }) => {
     await loginPage.goto();
-    await loginPage.login('standard_user', 'secret_sauce');
+    await loginPage.login(envConfig.standardUser, envConfig.password);
     await inventoryPage.expectLoaded();
   });
 
